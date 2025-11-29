@@ -5,7 +5,8 @@ import { Zap } from "lucide-react";
 import "./App.css";
 
 // Initial connection
-const socket = io("http://localhost:3001", { autoConnect: false });
+const BACKEND_URL = "https://stem-project-pti0.onrender.com";
+const socket = io(BACKEND_URL, { autoConnect: false, transports: ["websocket"] });
 
 export default function App() {
   const [token, setToken] = useState(null);
@@ -41,7 +42,7 @@ export default function App() {
 
     const endpoint = isLogin ? "/api/login" : "/api/signup";
     try {
-      const res = await axios.post(`http://localhost:3001${endpoint}`, formData);
+      const res = await axios.post(`${BACKEND_URL}${endpoint}`, formData);
       if (res.data.status === "ok") {
         setUser(res.data.user);
         setToken(true);
